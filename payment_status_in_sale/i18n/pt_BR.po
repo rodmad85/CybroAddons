@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 13:30+0000\n"
-"PO-Revision-Date: 2026-11-30 13:30+0000\n"
+"POT-Creation-Date: 2026-11-30 13:47+0000\n"
+"PO-Revision-Date: 2026-11-30 13:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -32,6 +32,8 @@ msgid "Field to check the payment status of the sale order"
 msgstr "Campo para verificar o status do pagamento do pedido de venda"
 
 #. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
 #: model_terms:ir.ui.view,arch_db:payment_status_in_sale.view_order_form
 msgid "In Payment"
 msgstr "Em pagamento"
@@ -48,16 +50,28 @@ msgid "Journal Entry"
 msgstr "Lançamento de diário"
 
 #. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
+msgid "No invoice"
+msgstr "Sem fatura"
+
+#. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
 #: model_terms:ir.ui.view,arch_db:payment_status_in_sale.view_order_form
 msgid "Not Paid"
 msgstr "Não pago"
 
 #. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
 #: model_terms:ir.ui.view,arch_db:payment_status_in_sale.view_order_form
 msgid "Paid"
 msgstr "Pago"
 
 #. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
 #: model_terms:ir.ui.view,arch_db:payment_status_in_sale.view_order_form
 msgid "Partially Paid"
 msgstr "Parcialmente pago"
@@ -69,6 +83,7 @@ msgstr "Informações de pagamento"
 
 #. module: payment_status_in_sale
 #: model:ir.model.fields,field_description:payment_status_in_sale.field_sale_order__payment_status
+#: model:ir.model.fields,field_description:payment_status_in_sale.field_sale_order__payment_status_label
 msgid "Payment Status"
 msgstr "Status do pagamento"
 
@@ -80,6 +95,8 @@ msgid "Register Payment"
 msgstr "Registrar pagamento"
 
 #. module: payment_status_in_sale
+#. odoo-python
+#: code:addons/payment_status_in_sale/models/sale_order.py:0
 #: model_terms:ir.ui.view,arch_db:payment_status_in_sale.view_order_form
 msgid "Reversed"
 msgstr "Estornado"

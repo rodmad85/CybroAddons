@@ -32,6 +32,8 @@ class SaleOrder(models.Model):
                                  compute="_compute_payment_status",
                                  help="Field to check the payment status of the"
                                       " sale order")
+    payment_status_label = fields.Char(string="Payment Status",
+                                       compute="_compute_payment_status_label")
     payment_details = fields.Binary(string="Payment Details",
                                     compute="_compute_payment_details",
                                     help="Shows the payment done details "
@@ -75,6 +77,21 @@ class SaleOrder(models.Model):
                 elif 'reversed' in payment_states and status_length == payment_states.count(
                         'reversed'):
                     order.payment_status = 'Reversed'
+
+    @api.depends('payment_status')
+    def _compute_payment_status_label(self):
+        """ Translate the technical payment status for display in views. """
+        labels = {
+            'No invoice': _('No invoice'),
+            'Paid': _('Paid'),
+            'Not Paid': _('Not Paid'),
+            'Partially Paid': _('Partially Paid'),
+            'In Payment': _('In Payment'),
+            'Reversed': _('Reversed'),
+        }
+        for order in self:
+            order.payment_status_label = labels.get(
+                order.payment_status, order.payment_status)
 
     @api.depends('invoice_ids')
     def _compute_invoice_state(self):

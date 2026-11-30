@@ -130,6 +130,17 @@ class TestPaymentStatusInSale(TestSaleCommon):
         self.assertAlmostEqual(order.amount_due, 0.0, places=2)
         self.assertTrue(order.payment_details)
 
+    def test_payment_status_label_is_translated(self):
+        order = self._create_sale_order(price_unit=275.0)
+        self._create_posted_invoice(order)
+        order.invalidate_recordset()
+
+        self.assertEqual(order.payment_status, "Not Paid")
+        self.assertEqual(order.payment_status_label, "Not Paid")
+        order_pt_br = self.env["sale.order"].with_context(lang="pt_BR").browse(order.id)
+        order_pt_br.invalidate_recordset(["payment_status_label"])
+        self.assertEqual(order_pt_br.payment_status_label, "Não pago")
+
     def test_action_register_payment_targets_related_invoices(self):
         order = self._create_sale_order()
         invoice = self._create_posted_invoice(order)
